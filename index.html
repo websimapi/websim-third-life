@@ -1,0 +1,131 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Third Life</title>
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.157.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.157.0/examples/jsm/"
+        }
+    }
+    </script>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+            color: white;
+        }
+        #info {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0,0,0,0.7);
+            padding: 10px;
+            border-radius: 5px;
+            z-index: 100;
+        }
+        #controls {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: rgba(0,0,0,0.7);
+            padding: 10px;
+            border-radius: 5px;
+            z-index: 100;
+        }
+        #upload-panel {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.8);
+            padding: 20px;
+            border-radius: 10px;
+            z-index: 200;
+            display: none;
+        }
+        #asset-library {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.7);
+            padding: 10px;
+            border-radius: 5px;
+            z-index: 100;
+            max-height: 80vh;
+            overflow-y: auto;
+            width: 250px;
+        }
+        .asset-item {
+            cursor: pointer;
+            margin: 5px 0;
+            padding: 5px;
+            border-radius: 3px;
+            background: rgba(100,100,100,0.3);
+        }
+        .asset-item:hover {
+            background: rgba(100,100,100,0.6);
+        }
+        button {
+            background: #4a4a9c;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #6161c7;
+        }
+        #users-online {
+            position: absolute;
+            top: 10px;
+            width: 100%;
+            text-align: center;
+            z-index: 90;
+        }
+        .avatar-label {
+            color: white;
+            font-size: 14px;
+            background: rgba(0,0,0,0.5);
+            padding: 2px 6px;
+            border-radius: 10px;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+    <div id="info">
+        <h2>Third Life</h2>
+        <p>Use WASD to move, mouse to look around</p>
+        <p>Click on the ground to place the selected object</p>
+    </div>
+    
+    <div id="controls">
+        <button id="upload-btn">Upload Asset</button>
+        <button id="remove-btn">Remove Selected</button>
+    </div>
+    
+    <div id="users-online"></div>
+    
+    <div id="asset-library">
+        <h3>Asset Library</h3>
+        <div id="asset-list"></div>
+    </div>
+    
+    <div id="upload-panel">
+        <h3>Upload New Asset</h3>
+        <input type="file" id="asset-file" accept=".glb,.gltf">
+        <input type="text" id="asset-name" placeholder="Asset Name">
+        <button id="submit-upload">Upload</button>
+        <button id="cancel-upload">Cancel</button>
+    </div>
+
+    <script type="module" src="app.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
